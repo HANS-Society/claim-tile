@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim everything: the tile by hand</title>
+  <base href="../">
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="kit/page.css">
+  <link rel="stylesheet" href="claim/tile.css">
+  <script type="module" src="claim/sample.js"></script>
+</head>
+<!-- The tile written out by HANS (SPEC.md O14): each tile is exactly tileMarkup(view), under a copy of the metrics.
+     The numbers of the metrics are stand-ins. No task changes this file. -->
+<body class="hv-page sample">
+  <div class="hv-sky" aria-hidden="true"></div>
+  <main>
+    <h1>Claim everything: the tile by hand</h1>
+    <p>Stand-in page: every number on it is made up.</p>
+    <section id="quiet">
+      <h2>Quiet</h2>
+      <p>Signed in, nothing to claim.</p>
+      <div class="sample-col">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="quiet"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">0</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button" aria-disabled="true"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Claim all</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+    <section id="ready">
+      <h2>Ready</h2>
+      <p>Five rewards in three places.</p>
+      <div class="sample-col">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="ready"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">100,250</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Claim all</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+    <section id="running">
+      <h2>Running</h2>
+      <p>Two claimed, the third of five on its way. sample.js plays the pulse and steps the fill every 1.5 seconds.</p>
+      <div class="sample-col" style="--ct-done: 0.4">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="running"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">65,750</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button" aria-disabled="true" aria-busy="true"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Claiming 3 of 5</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+    <section id="left">
+      <h2>Left</h2>
+      <p>The run ended with one not claimed.</p>
+      <div class="sample-col">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="left"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">60,000</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Try again</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+    <section id="big">
+      <h2>Ready, the longest number</h2>
+      <p>The number the tile must hold on one line, down to 320 pixels wide.</p>
+      <div class="sample-col">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="ready"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">1,234,567,890</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Claim all</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+    <section id="burst">
+      <h2>All claimed</h2>
+      <p>The run ended with every claim landed. sample.js plays the burst every 3 seconds.</p>
+      <div class="sample-col">
+        <div class="stats"><div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div><div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div><div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div></div>
+        <div class="ct hv-glass" data-phase="quiet"><span class="ct-ring" aria-hidden="true"></span><span class="ct-amount"><img class="ct-coin" src="art/ubai.svg" alt=""><b class="ct-num">0</b></span><span class="ct-label">Your claimable UBAI</span><button class="ct-claim hv-btn hv-btn-primary" type="button" aria-disabled="true"><span class="ct-fill" aria-hidden="true"></span><span class="ct-words">Claim all</span></button><span class="ct-burst" aria-hidden="true"><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/ubai.svg" alt=""><img src="art/hans.svg" alt=""></span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

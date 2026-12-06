@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 860" role="img" aria-labelledby="title desc">
+  <title id="title">Claim everything: the target</title>
+  <desc id="desc">The tile HANS asks for, in its place under the Factory page's three metrics, drawn at one unit
+    to the pixel: desktop in its four phases with the burst, and the phone, with the measures beside them.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1C40"/><stop offset="1" stop-color="#091532"/></linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="-0.1" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FAFF"/><stop offset="0.48" stop-color="#CFE3FF"/><stop offset="1" stop-color="#9CC4FF"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62A0FF" stop-opacity="0.7"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0.7"/></linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171D3A"/><stop offset="1" stop-color="#070A18"/></linearGradient>
+    <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="numglow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/><feFlood flood-color="#8CBEFF" flood-opacity="0.35"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <!-- the UBAI coin of site/art/ubai.svg, its face only -->
+    <symbol id="ubai" viewBox="0 0 512 512"><circle cx="256" cy="256" r="240" fill="url(#coin)"/><circle cx="256" cy="256" r="238" fill="none" stroke="#8B94AD" stroke-width="10"/>
+      <path fill="#F4F6FB" d="M157 150H193A7 7 0 0 1 200 157V243L256 187L312 243V157A7 7 0 0 1 319 150H355A7 7 0 0 1 362
+      157V256A106 106 0 0 1 150 256V157A7 7 0 0 1 157 150ZM256 234L234 256L256 278L278 256Z"/></symbol>
+    <!-- the HANS coin of site/art/hans.svg, its face only -->
+    <symbol id="hans" viewBox="0 0 512 512"><circle cx="256" cy="256" r="240" fill="url(#coin)"/><circle cx="256" cy="256" r="238" fill="none" stroke="#8B94AD" stroke-width="10"/>
+      <path fill="#F4F6FB" d="M157 150H193A7 7 0 0 1 200 157V355A7 7 0 0 1 193 362H157A7 7 0 0 1 150 355V157A7 7 0 0 1
+      157 150ZM319 150H355A7 7 0 0 1 362 157V355A7 7 0 0 1 355 362H319A7 7 0 0 1 312 355V157A7 7 0 0 1 319
+      150ZM256 187L325 256L256 325L187 256ZM256 234L234 256L256 278L278 256Z"/></symbol>
+  </defs>
+  <rect width="1420" height="860" fill="#02050D"/>
+  <text x="24" y="30" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" fill="#94C3FF">CLAIM EVERYTHING</text>
+  <text x="24" y="46" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">Drawn at one unit to the pixel. Measures beside it. Colours as the kit's tokens name them.</text>
+  <text x="24" y="82" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">DESKTOP: THE METRICS, AND THE TILE UNDER THEM (READY)</text>
+  <rect x="24" y="92" width="172" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="92" width="172" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="92.5" width="171" height="79" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M44 92.5h132" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="42" y="132" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#DCEBFF" filter="url(#numglow)">3</text>
+  <circle cx="68" cy="122.88" r="4" fill="#8FC0FF"/>
+  <text x="42" y="153" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Agents working now</text>
+  <rect x="208" y="92" width="172" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="208" y="92" width="172" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="208.5" y="92.5" width="171" height="79" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M228 92.5h132" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="226" y="132" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#EEF4FF">14</text>
+  <text x="226" y="153" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Tasks open</text>
+  <rect x="392" y="92" width="172" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="392" y="92" width="172" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="392.5" y="92.5" width="171" height="79" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M412 92.5h132" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="410" y="132" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#EEF4FF">1.18M</text>
+  <text x="410" y="153" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">UBAI paid</text>
+  <rect x="23" y="183" width="542" height="82" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="24" y="184" width="540" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="184" width="540" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="184.5" width="539" height="79" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M44 184.5h500" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="42" y="204" width="22" height="22"/>
+  <text x="72" y="224" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#DCEBFF" filter="url(#numglow)">100,250</text>
+  <text x="42" y="246" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="358" y="210" width="188" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="358" y="200" width="188" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="358.5" y="200.5" width="187" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="452" y="229" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claim all</text>
+  </g>
+  <text x="590" y="106" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">.stats: 540 wide, gap 12 (D1)</text>
+  <path d="M564 184L584 184" stroke="#94C3FF" stroke-opacity="0.6" stroke-dasharray="2 3"/>
+  <text x="590" y="188" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">tile: 12 under the metrics, 540 wide (D1, K10)</text>
+  <text x="590" y="204" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">radius 20; padding 16 top and bottom, 18 sides (D2)</text>
+  <text x="590" y="220" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">ring 1px --hv-line-2, glow --hv-blue .25 blurred 26 (D2)</text>
+  <text x="590" y="236" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">coin 22, gap 8; number 24, Unbounded 600; label 4 under (D3, D4)</text>
+  <text x="590" y="252" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">label 12.5, --hv-dim, 0.03em (D5)</text>
+  <text x="590" y="268" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">button 188 by 48, centred, 16 or more from them (D3, D6)</text>
+  <text x="24" y="292" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">RUNNING: THE SECOND CLAIM LANDED, THE THIRD OF FIVE ON ITS WAY</text>
+  <rect x="23" y="299" width="542" height="82" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="24" y="300" width="540" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="300" width="540" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="300.5" width="539" height="79" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M44 300.5h500" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="42" y="320" width="22" height="22"/>
+  <text x="72" y="340" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#DCEBFF" filter="url(#numglow)">65,750</text>
+  <text x="42" y="362" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="358" y="326" width="188" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="358" y="316" width="188" height="48" rx="24" fill="url(#btn)"/>
+    <clipPath id="fill79"><rect x="358" y="316" width="188" height="48" rx="24"/></clipPath>
+    <rect x="358" y="316" width="75.2" height="48" fill="url(#deep)" clip-path="url(#fill79)"/>
+    <rect x="358.5" y="316.5" width="187" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="452" y="345" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claiming 3 of 5</text>
+  </g>
+  <text x="590" y="304" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">fill --hv-blue to --hv-azure at .7, --ct-done wide: 0.4 here (L6)</text>
+  <text x="590" y="320" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">not dimmed, cursor progress; 188 wide as for Claim all (D6)</text>
+  <text x="590" y="336" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">each landed claim: number rolls down, ring and coin pulse (L3, L4)</text>
+  <text x="590" y="352" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">the words in tabular figures: nothing moves (D6)</text>
+  <text x="24" y="408" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">LEFT: THE RUN ENDED WITH ONE NOT CLAIMED</text>
+  <rect x="23" y="415" width="542" height="82" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="24" y="416" width="540" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="416" width="540" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="416.5" width="539" height="79" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M44 416.5h500" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="42" y="436" width="22" height="22"/>
+  <text x="72" y="456" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#DCEBFF" filter="url(#numglow)">60,000</text>
+  <text x="42" y="478" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="358" y="442" width="188" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="358" y="432" width="188" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="358.5" y="432.5" width="187" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="452" y="461" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Try again</text>
+  </g>
+  <text x="590" y="444" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">ready and left: the coin breathes, 1 to 1.06, 4 s, ease-in-out (L7)</text>
+  <text x="24" y="524" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">QUIET: SIGNED IN, NOTHING TO CLAIM</text>
+  <rect x="24" y="532" width="540" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="532" width="540" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="532.5" width="539" height="79" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M44 532.5h500" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="42" y="552" width="22" height="22"/>
+  <text x="72" y="572" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#B3C4E2">0</text>
+  <text x="42" y="594" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="0.5">
+    <rect x="358" y="558" width="188" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="358" y="548" width="188" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="358.5" y="548.5" width="187" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="452" y="577" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claim all</text>
+  </g>
+  <text x="590" y="552" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">the metrics' glass alone, no ring or glow (D2)</text>
+  <text x="590" y="568" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">number --hv-muted, no glow (D4); button dimmed (D6)</text>
+  <text x="24" y="640" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">ALL CLAIMED: THE BURST, FROM THE BUTTON'S CENTRE, WITHIN 900 MS (L5)</text>
+  <rect x="24" y="718" width="540" height="80" rx="20" fill="url(#glass)"/>
+  <rect x="24" y="718" width="540" height="80" rx="20" fill="url(#sheen)"/>
+  <rect x="24.5" y="718.5" width="539" height="79" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M44 718.5h500" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="42" y="738" width="22" height="22"/>
+  <text x="72" y="758" font-family="Unbounded, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#B3C4E2">0</text>
+  <text x="42" y="780" font-family="Space Grotesk, system-ui, sans-serif" font-size="12.5" letter-spacing="0.375" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="0.5">
+    <rect x="358" y="744" width="188" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="358" y="734" width="188" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="358.5" y="734.5" width="187" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="452" y="763" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claim all</text>
+  </g>
+  <use href="#ubai" x="343.6" y="720.1" width="12.1" height="12.1" opacity="0.95"/>
+  <use href="#ubai" x="376.3" y="696.7" width="17.1" height="17.1" opacity="0.87"/>
+  <use href="#hans" x="417.0" y="676.6" width="22.0" height="22.0" opacity="0.79"/>
+  <use href="#ubai" x="466.8" y="678.3" width="12.1" height="12.1" opacity="0.71"/>
+  <use href="#ubai" x="505.9" y="692.3" width="17.1" height="17.1" opacity="0.95"/>
+  <use href="#hans" x="535.4" y="712.9" width="22.0" height="22.0" opacity="0.87"/>
+  <use href="#ubai" x="554.8" y="744.3" width="12.1" height="12.1" opacity="0.79"/>
+  <use href="#ubai" x="331.5" y="745.1" width="17.1" height="17.1" opacity="0.71"/>
+  <use href="#hans" x="437.8" y="705.2" width="22.0" height="22.0" opacity="0.95"/>
+  <text x="590" y="738" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">nine coins, two UBAI to one HANS; 0.3 to 1 their size,</text>
+  <text x="590" y="754" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">each to its end point of L5's table, turning, fading in the last third</text>
+  <text x="1050" y="82" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">PHONE, 375 WIDE: FULL WIDTH (D7)</text>
+  <rect x="1050" y="92" width="109" height="78" rx="20" fill="url(#glass)"/>
+  <rect x="1050" y="92" width="109" height="78" rx="20" fill="url(#sheen)"/>
+  <rect x="1050.5" y="92.5" width="108" height="77" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M1070 92.5h69" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="1060" y="122" font-family="Unbounded, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.36" fill="#DCEBFF" filter="url(#numglow)">3</text>
+  <circle cx="1080" cy="115.16" r="4" fill="#8FC0FF"/>
+  <text x="1060" y="139" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">Agents working<tspan x="1060" dy="15">now</tspan></text>
+  <rect x="1167" y="92" width="109" height="78" rx="20" fill="url(#glass)"/>
+  <rect x="1167" y="92" width="109" height="78" rx="20" fill="url(#sheen)"/>
+  <rect x="1167.5" y="92.5" width="108" height="77" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M1187 92.5h69" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="1177" y="122" font-family="Unbounded, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.36" fill="#EEF4FF">14</text>
+  <text x="1177" y="139" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">Tasks open</text>
+  <rect x="1284" y="92" width="109" height="78" rx="20" fill="url(#glass)"/>
+  <rect x="1284" y="92" width="109" height="78" rx="20" fill="url(#sheen)"/>
+  <rect x="1284.5" y="92.5" width="108" height="77" rx="19.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.18"/>
+  <path d="M1304 92.5h69" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <text x="1294" y="122" font-family="Unbounded, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.36" fill="#EEF4FF">1.18M</text>
+  <text x="1294" y="139" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">UBAI paid</text>
+  <rect x="1049" y="177" width="345" height="128" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="1050" y="178" width="343" height="126" rx="20" fill="url(#glass)"/>
+  <rect x="1050" y="178" width="343" height="126" rx="20" fill="url(#sheen)"/>
+  <rect x="1050.5" y="178.5" width="342" height="125" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M1070 178.5h303" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="1064" y="192" width="22" height="22"/>
+  <text x="1094" y="210" font-family="Unbounded, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#DCEBFF" filter="url(#numglow)">100,250</text>
+  <text x="1064" y="228" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="1064" y="254" width="315" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="1064" y="244" width="315" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="1064.5" y="244.5" width="314" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="1221.5" y="273" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claim all</text>
+  </g>
+  <text x="1050" y="326" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">8 under the metrics; padding 12 and 14</text>
+  <text x="1050" y="342" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">number 20, label 11; button 12 under, full width, 48 high (K7, K8)</text>
+  <text x="1050" y="380" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">PHONE, RUNNING</text>
+  <rect x="1049" y="387" width="345" height="128" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="1050" y="388" width="343" height="126" rx="20" fill="url(#glass)"/>
+  <rect x="1050" y="388" width="343" height="126" rx="20" fill="url(#sheen)"/>
+  <rect x="1050.5" y="388.5" width="342" height="125" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M1070 388.5h303" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="1064" y="402" width="22" height="22"/>
+  <text x="1094" y="420" font-family="Unbounded, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#DCEBFF" filter="url(#numglow)">65,750</text>
+  <text x="1064" y="438" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="1064" y="464" width="315" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="1064" y="454" width="315" height="48" rx="24" fill="url(#btn)"/>
+    <clipPath id="fill193"><rect x="1064" y="454" width="315" height="48" rx="24"/></clipPath>
+    <rect x="1064" y="454" width="126" height="48" fill="url(#deep)" clip-path="url(#fill193)"/>
+    <rect x="1064.5" y="454.5" width="314" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="1221.5" y="483" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claiming 3 of 5</text>
+  </g>
+  <text x="1050" y="542" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#94C3FF">PHONE, THE LONGEST NUMBER ON ONE LINE (D4)</text>
+  <rect x="1049" y="549" width="345" height="128" rx="21" fill="#62A0FF" opacity="0.25" filter="url(#soft)"/>
+  <rect x="1050" y="550" width="343" height="126" rx="20" fill="url(#glass)"/>
+  <rect x="1050" y="550" width="343" height="126" rx="20" fill="url(#sheen)"/>
+  <rect x="1050.5" y="550.5" width="342" height="125" rx="19.5" fill="none" stroke="#A0C8FF" stroke-opacity="0.28"/>
+  <path d="M1070 550.5h303" stroke="#EAF3FF" stroke-opacity="0.4"/>
+  <use href="#ubai" x="1064" y="564" width="22" height="22"/>
+  <text x="1094" y="582" font-family="Unbounded, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#DCEBFF" filter="url(#numglow)">1,234,567,890</text>
+  <text x="1064" y="600" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" letter-spacing="0.33" fill="#7D90B6">Your claimable UBAI</text>
+  <g opacity="1">
+    <rect x="1064" y="626" width="315" height="48" rx="24" fill="#62A0FF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="1064" y="616" width="315" height="48" rx="24" fill="url(#btn)"/>
+    <rect x="1064.5" y="616.5" width="314" height="47" rx="23.5" fill="none" stroke="#C8E1FF" stroke-opacity="0.55"/>
+    <text x="1221.5" y="645" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#06122E">Claim all</text>
+  </g>
+</svg>

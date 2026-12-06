@@ -1,0 +1,108 @@
+/* The Factory page's own styles for the top of the page, copied from the live site so the tile is built in place
+   (SPEC.md B1). Each block says where it comes from: the kit (/assets/brand/v2/hans.css), Earn's page stylesheet that
+   Factory shares (/assets/earn-v2/earn.css) and Factory's own (/assets/factory/factory.css), all on
+   https://app.joinhans.io. Only the rules the top of the page uses are here, as they are on the site (page.css changes
+   two things for this page: B4). tile.css never restyles them (SPEC.md K1); the tile wears two of them itself:
+   .hv-glass, and .hv-btn .hv-btn-primary on its button (SPEC.md O11).
+   No task changes this file. */
+
+/* ---------- the kit (hans.css): the page, deep space, type ---------- */
+.hv-page{background:var(--hv-bg);color:var(--hv-paper);font-family:var(--hv-body);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+.hv-wrap{width:min(100% - 2*var(--hv-gutter),var(--hv-maxw));margin-inline:auto}
+.hv-sky{position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(1100px 760px at 82% -12%,rgba(46,96,220,.30),transparent 62%),
+  radial-gradient(900px 700px at -12% 34%,rgba(24,52,140,.34),transparent 64%),
+  radial-gradient(700px 520px at 60% 70%,rgba(30,70,170,.12),transparent 70%),
+  radial-gradient(600px 420px at 96% 96%,rgba(140,190,255,.05),transparent 70%),var(--hv-bg)}
+.hv-h1{font-family:var(--hv-display);font-weight:700;font-size:clamp(42px,5.4vw,82px);line-height:1;letter-spacing:-.055em}
+.hv-lead{font-size:20px;line-height:1.5;color:var(--hv-muted)}
+.hv-lead b{color:#fff;font-weight:600}
+.hv-sh{background:var(--hv-shimmer);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:hv-shimmer 9s linear infinite}
+.hv-sh{padding:0 .15em .22em .05em;margin:0 -.15em -.22em -.05em;-webkit-box-decoration-break:clone;
+  box-decoration-break:clone}
+@keyframes hv-shimmer{from{background-position:100% 0}to{background-position:-180% 0}}
+
+/* ---------- the kit (hans.css): liquid glass ---------- */
+:where(.hv-glass){position:relative;isolation:isolate}
+.hv-glass{border-radius:var(--r,999px);
+  background:var(--hv-glass-hi),var(--hv-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(235,244,255,.24),inset 0 -1px 0 rgba(235,244,255,.05),inset 0 0 24px rgba(120,170,255,.07),
+    0 18px 40px -22px rgba(0,0,0,.8)}
+/* a specular rim whose bright side follows the pointer (the site's hans.js sets --spec; here it rests at 210deg) */
+.hv-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--spec,210deg),rgba(255,255,255,.6),rgba(150,195,255,.14) 22%,rgba(200,225,255,.38) 42%,
+    rgba(255,255,255,.06) 60%,rgba(150,195,255,.45) 84%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask-composite:exclude}
+.hv-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.12),rgba(255,255,255,0) 62%)}
+.hv-glass>*{position:relative;z-index:3}
+
+/* ---------- the kit (hans.css): buttons ---------- */
+.hv-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+  padding:0 24px;border-radius:999px;border:0;cursor:pointer;font:600 14.5px/1 var(--hv-body);white-space:nowrap;
+  text-decoration:none;transition:transform .45s var(--hv-spring),box-shadow .3s ease,opacity .2s}
+.hv-btn:active{transform:scale(.96)}
+.hv-btn:disabled,.hv-btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none}
+.hv-btn-primary{color:#06122E;background:linear-gradient(180deg,#F6FAFF 0%,#CFE3FF 48%,#9CC4FF 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 8px rgba(40,90,200,.35),0 12px 34px -12px rgba(98,160,255,.85),
+    0 0 0 1px rgba(200,225,255,.55)}
+.hv-btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,
+  inset 0 -2px 8px rgba(40,90,200,.35),0 18px 44px -12px rgba(98,160,255,1),0 0 0 1px rgba(220,236,255,.8)}
+.hv-btn-primary::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.75) 48%,transparent 62%);background-size:260% 100%;
+  background-position:130% 0;transition:background-position 1s var(--hv-ease)}
+.hv-btn-primary:hover:not(:disabled)::after{background-position:-50% 0}
+:where(.hv-btn,.hv-pills>*,.hv-nav a,.hv-dock a):focus-visible{outline:2px solid var(--hv-sky);outline-offset:3px}
+
+/* ---------- the kit (hans.css): the metrics ---------- */
+.hv-stat{--r:20px;padding:16px 18px;border-radius:20px;transition:transform .5s var(--hv-spring)}
+.hv-stat:hover{transform:translateY(-4px)}
+.hv-stat b{display:block;font-family:var(--hv-display);font-size:24px;font-weight:600;letter-spacing:-.02em;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.hv-stat span{font-size:12.5px;color:var(--hv-dim);letter-spacing:.03em}
+
+/* ---------- Earn's page stylesheet (earn.css): the hero, the metrics strip ---------- */
+.hero{position:relative;min-height:max(760px,90svh);display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:24px;padding-top:110px}
+.hero-copy{position:relative;z-index:3;height:min(522px,calc(387px + 8.89vw))}
+.hero .hv-lead{margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:46px;max-width:540px}
+.stats .hv-stat:first-child b{color:var(--hv-amount);text-shadow:0 0 22px rgba(140,190,255,.35)}
+@keyframes tick{30%{box-shadow:inset 0 1px 0 rgba(235,244,255,.3),0 0 0 1px rgba(160,200,255,.5),
+  0 0 36px -4px rgba(98,160,255,.9)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(140,190,255,.04),0 0 18px var(--hv-live)}}
+
+/* ---------- Factory's own (factory.css): the agent's one line, the live stat ---------- */
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;
+  stroke-linejoin:round}
+.agent-line{--r:22px;display:flex;align-items:center;gap:12px;max-width:560px;margin-top:28px;padding:8px 8px 8px 18px;
+  border-radius:22px}
+.agent-line code{flex:1 1 auto;min-width:0;font:500 14.5px/1.45 var(--hv-body);color:var(--hv-ice2);
+  overflow-wrap:anywhere;user-select:all}
+.agent-line .hv-btn{flex:none}
+.stats{margin-top:34px}
+.stats .live b{display:flex;align-items:center;gap:9px}
+.stats .live b::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--hv-live);
+  box-shadow:0 0 0 4px rgba(140,190,255,.14),0 0 14px var(--hv-live);animation:pulse 2s ease-in-out infinite}
+.hv-stat.bump{animation:tick 1s var(--hv-ease)}
+
+/* ---------- tablet and phone (earn.css, factory.css) ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:auto;gap:0;padding-top:154px}
+  .hero-copy{height:auto}
+}
+@media (max-width:640px){
+  .hv-h1{font-size:clamp(32px,10vw,44px)}.hv-lead{font-size:17px}
+  .stats{gap:8px;margin-top:30px}.stats .hv-stat{padding:12px 10px}.stats .hv-stat b{font-size:18px}
+  .stats .hv-stat span{font-size:11px}
+  .agent-line{flex-direction:column;align-items:stretch;padding:14px}
+  .agent-line .hv-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .hv-sh{animation:none;background-position:30% 0}
+  .stats .live b::after{animation:none}
+}

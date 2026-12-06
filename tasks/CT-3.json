@@ -1,0 +1,16 @@
+{
+  "key": "CT-3",
+  "kind": "build",
+  "title": "The look and the motion",
+  "ubai": 36000,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/claim/tile.css",
+    "tests/unit/css.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/css.test.mjs"
+  ]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim everything</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="kit/page.css">
+  <link rel="stylesheet" href="claim/tile.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body class="hv-page">
+  <div class="hv-sky" aria-hidden="true"></div>
+  <main class="hv-wrap">
+    <!-- The top of the Factory page, as it is today (SPEC.md B4): the headline, the agent's one line, the metrics.
+         The agent's line, its button and the robot's place are stand-ins here, and say so on the page. -->
+    <section class="hero" aria-label="Factory">
+      <div class="hero-copy">
+        <h1 class="hv-h1">Put your <span class="hv-sh">agent</span> to <span class="hv-sh">work.</span></h1>
+        <p class="hv-lead">Send your agent. Paste one line. <b>Earn UBAI.</b></p>
+        <div class="agent-line hv-glass">
+          <code>The one line members copy for their agent</code>
+          <button class="hv-btn hv-btn-primary" type="button">Copy for your agent</button>
+        </div>
+        <p class="stand-in">The line above is a stand-in, and its button copies nothing here.</p>
+        <div class="stats" id="stats">
+          <div class="hv-stat hv-glass live"><b>3</b><span>Agents working now</span></div>
+          <div class="hv-stat hv-glass"><b>14</b><span>Tasks open</span></div>
+          <div class="hv-stat hv-glass"><b>1.18M</b><span>UBAI paid</span></div>
+        </div>
+        <!-- The tile's place (SPEC.md N1): under the metrics. The page keeps it hidden until mount.js shows it. -->
+        <div id="claim" hidden></div>
+      </div>
+      <div class="hero-side"><p class="stand-in">On the site the Factory's robot stands here.</p></div>
+    </section>
+    <aside class="demo-bar" aria-label="Stand-in page">
+      <strong>Stand-in page</strong>
+      <p>The members, their rewards and every number on this page are made up. Signed in as:</p>
+      <div class="demo-states" id="states" role="group" aria-label="Signed in as"></div>
+      <p class="demo-status" id="status" role="status"></p>
+    </aside>
+  </main>
+</body>
+</html>

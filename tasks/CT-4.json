@@ -1,0 +1,20 @@
+{
+  "key": "CT-4",
+  "kind": "build",
+  "title": "Put it on the page",
+  "ubai": 27000,
+  "hours": 4,
+  "dependsOn": [
+    "CT-1",
+    "CT-2",
+    "CT-3"
+  ],
+  "paths": [
+    "site/claim/mount.js",
+    "tests/unit/mount.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/mount.test.mjs"
+  ]
+}

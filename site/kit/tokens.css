@@ -1,0 +1,38 @@
+/* The HANS kit's tokens, as the Factory page and the design reference use them:
+   https://docs.joinhans.io/brandkit/components
+   tile.css may use every --hv- name below and no other (SPEC.md K3). No task changes this file. */
+:root {
+  /* colour: blue only, near-white ice to near-black navy */
+  --hv-bg: #02050D;
+  --hv-navy: #071027;
+  --hv-navy2: #0C1A3D;
+  --hv-royal: #1F4FB8;
+  --hv-azure: #3D7BFF;
+  --hv-blue: #62A0FF;
+  --hv-sky: #94C3FF;
+  --hv-ice: #CFE3FF;
+  --hv-ice2: #EAF3FF;
+  --hv-paper: #EEF4FF;
+  --hv-muted: #B3C4E2;
+  --hv-dim: #7D90B6;
+  --hv-faint: #5A6C92;
+  --hv-amount: #DCEBFF;
+  --hv-live: #8FC0FF;
+  /* lines and glass */
+  --hv-line: rgba(160, 200, 255, .14);
+  --hv-line-2: rgba(160, 200, 255, .28);
+  --hv-glass: rgba(10, 22, 52, .42);
+  --hv-glass-hi: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015));
+  --hv-glow: 0 0 34px rgba(98, 160, 255, .6);
+  --hv-shimmer: linear-gradient(100deg, #BFD8FF 0%, #EAF3FF 30%, #FFFFFF 42%, #FFFFFF 46%, #DCEBFF 56%, #9CC4FF 78%,
+    #D6E7FF 100%);
+  /* type: Unbounded for display, Space Grotesk for text (SPEC.md B5) */
+  --hv-display: 'Unbounded', sans-serif;
+  --hv-body: 'Space Grotesk', system-ui, sans-serif;
+  /* motion */
+  --hv-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --hv-ease: cubic-bezier(.2, .8, .2, 1);
+  /* layout */
+  --hv-gutter: clamp(16px, 4vw, 56px);
+  --hv-maxw: 1240px;
+}

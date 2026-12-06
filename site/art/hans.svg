@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>HANS</title>
+  <defs>
+    <linearGradient id="hcoin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171D3A"/><stop offset="1" stop-color="#070A18"/>
+    </linearGradient>
+    <linearGradient id="hmark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF0F8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="url(#hcoin)"/>
+  <circle cx="256" cy="256" r="238.25" fill="none" stroke="#8B94AD" stroke-opacity="0.95" stroke-width="3.5"/>
+  <circle cx="256" cy="256" r="225" fill="none" stroke="#8B94AD" stroke-opacity="0.24" stroke-width="3"/>
+  <path fill="url(#hmark)" fill-rule="nonzero" d="M157 150H193A7 7 0 0 1 200 157V355A7 7 0 0 1 193 362H157A7 7 0 0 1 150 355V157A7 7 0 0 1 157 150ZM319 150H355A7 7 0 0 1 362 157V355A7 7 0 0 1 355 362H319A7 7 0 0 1 312 355V157A7 7 0 0 1 319 150ZM256 187L325 256L256 325L187 256ZM256 234L234 256L256 278L278 256Z"/>
+</svg>
