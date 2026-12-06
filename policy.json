@@ -1,0 +1,125 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "claim-tile",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "hans-society.github.io",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/css.test.mjs": {
+      "tests": 11,
+      "sha256": "7f81108d0c40fbbc4996136183f99716d985e2623d646ec6a7b3dff7eab99d7b"
+    },
+    "tests/public/mount.test.mjs": {
+      "tests": 19,
+      "sha256": "88b3b92dce6cc8270f4b324e7b575ff45c7c7bdb84a8bb52d2c1be23989e784a"
+    },
+    "tests/public/owed.test.mjs": {
+      "tests": 14,
+      "sha256": "7daae5a51551d5ea5e3c9d0e9359741bcf19c08710f3554f58ee5bd298722d0e"
+    },
+    "tests/public/run.test.mjs": {
+      "tests": 22,
+      "sha256": "2b13ffb683503555677e9d2049999d36cb126bc12bb4d57dd76981f48f06c0f3"
+    }
+  },
+  "tasks": {
+    "CT-1": {
+      "kind": "build",
+      "paths": [
+        "site/claim/owed.js",
+        "tests/unit/owed.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/owed.test.mjs"
+      ]
+    },
+    "CT-2": {
+      "kind": "build",
+      "paths": [
+        "site/claim/run.js",
+        "tests/unit/run.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/run.test.mjs"
+      ]
+    },
+    "CT-3": {
+      "kind": "build",
+      "paths": [
+        "site/claim/tile.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/css.test.mjs"
+      ]
+    },
+    "CT-4": {
+      "kind": "build",
+      "paths": [
+        "site/claim/mount.js",
+        "tests/unit/mount.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [
+        "CT-1",
+        "CT-2",
+        "CT-3"
+      ],
+      "tests": [
+        "tests/public/mount.test.mjs"
+      ]
+    },
+    "CT-A1": {
+      "kind": "attack",
+      "target": "CT-1"
+    },
+    "CT-A2": {
+      "kind": "attack",
+      "target": "CT-2"
+    },
+    "CT-A3": {
+      "kind": "attack",
+      "target": "CT-3"
+    },
+    "CT-A4": {
+      "kind": "attack",
+      "target": "CT-4"
+    },
+    "CT-V1": {
+      "kind": "verify"
+    }
+  }
+}
