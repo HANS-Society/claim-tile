@@ -122,6 +122,41 @@ test('D7: the phone', () => {
   assert.equal(get('.ct-claim', 'margin-top', phone), '12px');
 });
 
+test('D3, D4: the tile\'s own width puts the button beside the number or under it, and the coins follow it', () => {
+  // 1,234,567,890 in Unbounded 600 at 24px, figures of one width, -.02em: 202px (measured from the kit's font file);
+  // with the 22px coin and its 8px gap the number takes 232px. The button is 188px; D3 wants 16px between them.
+  const NUMBER = 22 + 8 + 202;
+  const track = /^repeat\(auto-fit, minmax\((\d+)px, 1fr\)\)$/.exec(get('.ct', 'grid-template-columns'));
+  assert.ok(track, get('.ct', 'grid-template-columns'));
+  const column = Number.parseFloat(get('.ct', 'column-gap'));
+  assert.equal(column, 16);
+  const min = Number(track[1]);
+  // the tile's inside, from 320 to 540 wide, less 18px of padding on each side
+  for (let inside = 284; inside <= 504; inside += 1) {
+    const tracks = Math.max(1, Math.floor((inside + column) / (min + column)));
+    assert.ok(tracks <= 2, `${tracks} tracks at ${inside}`);
+    if (tracks === 2) assert.ok(inside - 188 - NUMBER >= 16, `beside it at ${inside}: the number meets the button`);
+    else assert.ok(inside - 188 - NUMBER < 16, `under it at ${inside}, though there is room beside it`);
+  }
+  // no window width moves it: the only width the file asks about is the phone's
+  const queries = sheet.rules.flatMap((r) => r.within).filter((w) => /width/.test(w));
+  assert.deepEqual([...new Set(queries)], [`@media${PHONE}`]);
+  assert.deepEqual([get('.ct-claim', 'grid-column'), get('.ct-claim', 'grid-row'), get('.ct-claim', 'justify-self')],
+    ['-2 / -1', 'span 2', 'end']);
+  assert.equal(get('.ct', 'grid-auto-flow'), 'row dense');
+  // beside the number it spans the two rows; under it the next two, 12px of air and its own 48 (the phone sizes its
+  // own rows and keeps its 12px margin)
+  assert.deepEqual([get('.ct', 'grid-template-rows'), get('.ct', 'grid-auto-rows'), get('.ct-claim', 'align-self')],
+    ['auto auto', '12px 48px', 'end']);
+  assert.equal(get('.ct', 'grid-auto-rows', phone), 'auto');
+  assert.equal(get('.ct-label', 'margin-top'), '4px');
+  // the coins start at the button's centre: 18px of padding and half of 188 from the right, 16 and half of 48 up
+  assert.equal(get('.ct-burst', 'position'), 'absolute');
+  assert.deepEqual([get('.ct-burst', 'right'), get('.ct-burst', 'bottom')], [`${18 + 188 / 2}px`, `${16 + 48 / 2}px`]);
+  assert.deepEqual([get('.ct-burst', 'right', phone), get('.ct-burst', 'bottom', phone)], ['50%', `${12 + 48 / 2}px`]);
+  assert.equal(get('.ct-claim', 'min-height'), '48px');
+});
+
 test('L1, L8: the arrival, and the lift under the pointer', () => {
   const arrive = get('.ct', 'animation');
   assert.equal(motion(arrive).ms, 600);
