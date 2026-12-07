@@ -103,6 +103,7 @@ test('N7: a move up after the first draw takes 900 milliseconds on the curve', (
   assert.equal(shown(stage), '100,250');
   for (const t of texts()) assert.equal(t.text, curve('3300', '100250', Math.min(1, (t.at - from) / 900)));
   assert.ok(texts().filter((t) => t.at <= from + 900).length > 10, 'frame by frame');
+  texts().slice(1).forEach((t, i) => assert.notEqual(t.text, texts()[i].text, 'only a write that changes'));
   assert.equal(stage.frameCount(), 0);
 });
 
@@ -159,6 +160,9 @@ test('N8: reduced motion is asked at each pulse', async () => {
   hand.answer(false);
   await settle();
   assert.equal(ct(stage).getAttribute('data-pulse'), 'a', 'a failure does not pulse');
+  hand.answer(true);
+  await settle();
+  assert.equal(ct(stage).getAttribute('data-pulse'), 'b');
 });
 
 test('N6: the share to 4 places, as a plain number', async () => {
@@ -190,6 +194,9 @@ test('N10: no press while the tile is off the page, and none after destroy', () 
   tile.destroy();
   stage.click(b);
   assert.equal(hand.asked.length, 0);
+  const writes = stage.writes.length;
+  tile.destroy();
+  assert.equal(stage.writes.length, writes, 'a second destroy does nothing');
 });
 
 test('N11: ended gets a new record each time, after the draw', async () => {
@@ -272,4 +279,40 @@ test('N3: a refused member during a run throws and the run goes on', async () =>
   await settle();
   assert.equal(words(stage), 'Claiming 2 of 5');
   assert.equal(hand.asked.length, 2);
+});
+
+test('N1: the window of env is used even when the page has one', () => {
+  const { window, stage } = makeStage();
+  const other = makeStage();
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  globalThis.window = other.window;
+  try {
+    const tile = mountClaimTile({ root: stage.root, claim: () => true }, { window });
+    tile.update(member('one'));
+    assert.deepEqual([stage.frameCount(), other.stage.frameCount()], [1, 0]);
+  } finally {
+    if (saved) Object.defineProperty(globalThis, 'window', saved);
+    else delete globalThis.window;
+  }
+});
+
+test('N1: a root that is not an object is refused before anything is added to it', () => {
+  const { window } = makeStage();
+  let added = 0;
+  const root = () => {};
+  root.addEventListener = () => { added += 1; };
+  assert.throws(() => mountClaimTile({ root, claim: () => true }, { window }), TypeError);
+  assert.equal(added, 0);
+});
+
+test('N7: up or down is from the number shown, not from where the last move was going', () => {
+  const { stage, tile } = mount();
+  tile.update(member('five'));
+  stage.advance(96);
+  assert.ok(BigInt(shown(stage).replaceAll(',', '')) < 60000n);
+  tile.update({ payouts: [{ competition: 'tiny-text', amount: '60000', status: 'claimable' }], pools: [] });
+  stage.advance(500 + FRAME_MS);
+  assert.notEqual(shown(stage), '60,000', 'a move up takes 900');
+  stage.advance(400);
+  assert.equal(shown(stage), '60,000');
 });

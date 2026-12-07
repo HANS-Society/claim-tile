@@ -122,10 +122,11 @@ export function mountClaimTile(options, env) {
   const newRunner = () => makeRunner({ claim, change: draw });
   let runner = newRunner();
 
-  /** N9, N12: the tile off the page, its run dropped. */
-  function takeAway() {
+  /** N9, N12: the tile off the page, its run dropped (`also` runs before root is emptied). */
+  function takeAway(also) {
     runner.stop();
     stopFrame();
+    if (also) also();
     root.innerHTML = '';
     root.hidden = true;
     tile = null;
@@ -154,8 +155,7 @@ export function mountClaimTile(options, env) {
     destroy() {
       if (gone) return;
       gone = true;
-      takeAway();
-      root.removeEventListener('click', heard);
+      takeAway(() => root.removeEventListener('click', heard));
     },
   };
 }
