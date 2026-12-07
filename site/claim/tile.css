@@ -44,9 +44,14 @@
 .ct-claim:focus-visible { outline: 2px solid var(--hv-sky); outline-offset: 3px; }
 .ct-words { position: relative; z-index: 1; }
 .ct[data-phase="running"] .ct-claim { opacity: 1; cursor: progress; }
-.ct[data-phase="quiet"] .ct-claim:hover, .ct[data-phase="running"] .ct-claim:hover { transform: none; }
-.ct[data-phase="quiet"] .ct-claim:hover::after, .ct[data-phase="running"] .ct-claim:hover::after {
+.ct[data-phase="quiet"] .ct-claim:hover, .ct[data-phase="running"] .ct-claim:hover {
+  transform: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -2px 8px rgba(40, 90, 200, .35),
+    0 12px 34px -12px rgba(98, 160, 255, .85), 0 0 0 1px rgba(200, 225, 255, .55);
+}
+.ct[data-phase="quiet"] .ct-claim::after, .ct[data-phase="running"] .ct-claim::after {
   background-position: 130% 0;
+  transition: none;
 }
 
 /* L6: the fill, the share of the run done, from the left edge, under the words. */
@@ -100,9 +105,9 @@
   .ct-burst { grid-area: 3 / 1; margin-top: 12px; }
 }
 
-/* D4: where the page's two columns leave the tile too narrow for the longest number beside the button (981 to 1051
-   wide), the button goes under the number, so the number never meets it. */
-@media (min-width: 981px) and (max-width: 1051px) {
+/* D4: where the page's two columns leave the tile too narrow for the longest number beside the button (981 to 1079
+   wide, a scrollbar counted), the button goes under the number, so the number never meets it. */
+@media (min-width: 981px) and (max-width: 1079px) {
   .ct { grid-template-columns: minmax(0, 1fr); }
   .ct-claim, .ct-burst { grid-area: 3 / 1; margin-top: 12px; }
 }
@@ -134,10 +139,10 @@
 .ct[data-pulse="b"] .ct-coin { animation: ct-hop-b 450ms var(--hv-spring); }
 .ct[data-phase="ready"] .ct-coin, .ct[data-phase="left"] .ct-coin { animation: ct-breathe 4s ease-in-out infinite; }
 .ct[data-phase="ready"][data-pulse="a"] .ct-coin, .ct[data-phase="left"][data-pulse="a"] .ct-coin {
-  animation: ct-hop-a 450ms var(--hv-spring), ct-breathe 4s ease-in-out infinite;
+  animation: ct-breathe 4s ease-in-out infinite, ct-hop-a 450ms var(--hv-spring);
 }
 .ct[data-phase="ready"][data-pulse="b"] .ct-coin, .ct[data-phase="left"][data-pulse="b"] .ct-coin {
-  animation: ct-hop-b 450ms var(--hv-spring), ct-breathe 4s ease-in-out infinite;
+  animation: ct-breathe 4s ease-in-out infinite, ct-hop-b 450ms var(--hv-spring);
 }
 .ct[data-burst="a"] .ct-burst img { animation: ct-fly-a 900ms var(--hv-ease); }
 .ct[data-burst="b"] .ct-burst img { animation: ct-fly-b 900ms var(--hv-ease); }
