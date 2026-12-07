@@ -100,6 +100,13 @@
   .ct-burst { grid-area: 3 / 1; margin-top: 12px; }
 }
 
+/* D4: where the page's two columns leave the tile too narrow for the longest number beside the button (981 to 1051
+   wide), the button goes under the number, so the number never meets it. */
+@media (min-width: 981px) and (max-width: 1051px) {
+  .ct { grid-template-columns: minmax(0, 1fr); }
+  .ct-claim, .ct-burst { grid-area: 3 / 1; margin-top: 12px; }
+}
+
 /* L1 to L7: the motion. a and b are the same frames: a new name plays them again on the next change. */
 @keyframes ct-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes ct-ring-a { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }
