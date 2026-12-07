@@ -67,6 +67,8 @@ test('M1, M2: wrong types, every type before any value', () => {
     member([], [day('bugs', '2026-01-01', '1', 'true')]), member([], [day('bugs', 20260101, '1')])];
   for (const m of types) assert.throws(() => owed(m), TypeError, JSON.stringify(m));
   assert.throws(() => owed(member([payout('Bad', '-1')], [null])), TypeError, 'the pools\' types before any value');
+  const crowd = Array.from({ length: 101 }, (_, i) => payout(`c${i}`));
+  assert.throws(() => owed(member(crowd, 'x')), TypeError, 'the pools types before the payouts count');
 });
 
 test('M3, M4, M5: refused values', () => {
@@ -142,6 +144,7 @@ test('O9: between, exact, towards zero, never past where it goes', () => {
   assert.throws(() => between('01', '1', 1), RangeError);
   assert.throws(() => between('0', '1'.repeat(41), 1), RangeError);
   assert.throws(() => between('0', '1', -1), RangeError);
+  assert.throws(() => between('0', '1', 10001), RangeError);
   assert.throws(() => between('-1', '1', 0.5), RangeError);
 });
 
