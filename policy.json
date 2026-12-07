@@ -120,6 +120,17 @@
     },
     "CT-V1": {
       "kind": "verify"
+    },
+    "CT-F1": {
+      "kind": "fix",
+      "target": "CT-3",
+      "finding": "CT-A3-1",
+      "paths": [
+        "site/claim/tile.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
