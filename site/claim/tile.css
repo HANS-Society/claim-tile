@@ -1,1 +1,151 @@
-/* CT-3 builds this file (tasks/CT-3.md): the tile's look and motion, SPEC.md section 5. */
+/* CT-3: the tile's look and motion, SPEC.md section 5. */
+
+/* D1 to D3: the kit's glass under the metrics; one row, the button on the right. */
+.ct {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  max-width: 540px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  animation: ct-in 600ms var(--hv-ease) backwards;
+  transition: transform 500ms var(--hv-spring);
+}
+.ct:not([data-phase="quiet"]) {
+  box-shadow: inset 0 1px 0 rgba(235, 244, 255, .24), inset 0 -1px 0 rgba(235, 244, 255, .05),
+    inset 0 0 24px rgba(120, 170, 255, .07), 0 18px 40px -22px rgba(0, 0, 0, .8), 0 0 0 1px var(--hv-line-2),
+    0 0 26px rgba(98, 160, 255, .25);
+}
+.ct:hover { transform: translateY(-4px); }
+.ct-amount { display: flex; align-items: center; gap: 8px; min-width: 0; grid-area: 1 / 1; }
+.ct-coin { flex: none; width: 22px; height: 22px; }
+.ct-num {
+  display: block;
+  color: var(--hv-amount);
+  font: 600 24px var(--hv-display);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 0 22px rgba(140, 190, 255, .35);
+}
+.ct[data-phase="quiet"] .ct-num { color: var(--hv-muted); text-shadow: none; }
+.ct-label { grid-area: 2 / 1; margin-top: 4px; color: var(--hv-dim); font-size: 12.5px; letter-spacing: .03em; }
+
+/* D6, D8, K7: the kit's primary button, as wide as its widest words; dimmed only in quiet. */
+.ct-claim {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 188px;
+  min-height: 48px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.ct-claim:focus-visible { outline: 2px solid var(--hv-sky); outline-offset: 3px; }
+.ct-words { position: relative; z-index: 1; }
+.ct[data-phase="running"] .ct-claim { opacity: 1; cursor: progress; }
+.ct[data-phase="quiet"] .ct-claim:hover, .ct[data-phase="running"] .ct-claim:hover { transform: none; }
+.ct[data-phase="quiet"] .ct-claim:hover::after, .ct[data-phase="running"] .ct-claim:hover::after {
+  background-position: 130% 0;
+}
+
+/* L6: the fill, the share of the run done, from the left edge, under the words. */
+.ct-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(98, 160, 255, .7), rgba(61, 123, 255, .7));
+  opacity: 0;
+  transform: scaleX(var(--ct-done, 0));
+  transform-origin: left center;
+}
+.ct[data-phase="running"] .ct-fill { opacity: 1; transition: transform 400ms var(--hv-ease); }
+
+/* K9, L4: the ring, a line of light on the tile's edge, unseen at rest. */
+.ct-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(160, 200, 255, .9), 0 0 22px rgba(98, 160, 255, .6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* K9, L5: the burst, from the button's centre; no coin is seen at rest. */
+.ct-burst {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  place-self: center;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.ct-burst img { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; opacity: 0; }
+.ct-burst img:nth-child(1) { --ct-x: -128px; --ct-y: -58px; --ct-r: -200deg; }
+.ct-burst img:nth-child(2) { --ct-x: -84px; --ct-y: -96px; --ct-r: 160deg; }
+.ct-burst img:nth-child(3) { --ct-x: -30px; --ct-y: -128px; --ct-r: -120deg; }
+.ct-burst img:nth-child(4) { --ct-x: 26px; --ct-y: -134px; --ct-r: 220deg; }
+.ct-burst img:nth-child(5) { --ct-x: 78px; --ct-y: -104px; --ct-r: -180deg; }
+.ct-burst img:nth-child(6) { --ct-x: 118px; --ct-y: -62px; --ct-r: 140deg; }
+.ct-burst img:nth-child(7) { --ct-x: 136px; --ct-y: -14px; --ct-r: -240deg; }
+.ct-burst img:nth-child(8) { --ct-x: -140px; --ct-y: -8px; --ct-r: 200deg; }
+.ct-burst img:nth-child(9) { --ct-x: -4px; --ct-y: -76px; --ct-r: -150deg; }
+
+/* D7, K8: the phone: the full width, the button under the number. */
+@media (max-width: 640px) {
+  .ct { grid-template-columns: minmax(0, 1fr); margin-top: 8px; padding: 12px 14px; }
+  .ct-num { font-size: 20px; }
+  .ct-label { font-size: 11px; }
+  .ct-claim { grid-area: 3 / 1; width: 100%; margin-top: 12px; }
+  .ct-burst { grid-area: 3 / 1; margin-top: 12px; }
+}
+
+/* L1 to L7: the motion. a and b are the same frames: a new name plays them again on the next change. */
+@keyframes ct-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ct-ring-a { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }
+@keyframes ct-ring-b { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }
+@keyframes ct-hop-a { 40% { transform: translateY(-4px) scale(1.15); } }
+@keyframes ct-hop-b { 40% { transform: translateY(-4px) scale(1.15); } }
+@keyframes ct-dip-a { 35% { transform: translateY(3px); } }
+@keyframes ct-dip-b { 35% { transform: translateY(3px); } }
+@keyframes ct-breathe { 50% { transform: scale(1.06); } }
+@keyframes ct-fly-a {
+  from { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  67% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--ct-x), var(--ct-y)) rotate(var(--ct-r)) scale(1); }
+}
+@keyframes ct-fly-b {
+  from { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  67% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--ct-x), var(--ct-y)) rotate(var(--ct-r)) scale(1); }
+}
+.ct[data-pulse="a"] .ct-ring { animation: ct-ring-a 600ms var(--hv-ease); }
+.ct[data-pulse="b"] .ct-ring { animation: ct-ring-b 600ms var(--hv-ease); }
+.ct[data-pulse="a"] .ct-num { animation: ct-dip-a 400ms var(--hv-spring); }
+.ct[data-pulse="b"] .ct-num { animation: ct-dip-b 400ms var(--hv-spring); }
+.ct[data-pulse="a"] .ct-coin { animation: ct-hop-a 450ms var(--hv-spring); }
+.ct[data-pulse="b"] .ct-coin { animation: ct-hop-b 450ms var(--hv-spring); }
+.ct[data-phase="ready"] .ct-coin, .ct[data-phase="left"] .ct-coin { animation: ct-breathe 4s ease-in-out infinite; }
+.ct[data-phase="ready"][data-pulse="a"] .ct-coin, .ct[data-phase="left"][data-pulse="a"] .ct-coin {
+  animation: ct-hop-a 450ms var(--hv-spring), ct-breathe 4s ease-in-out infinite;
+}
+.ct[data-phase="ready"][data-pulse="b"] .ct-coin, .ct[data-phase="left"][data-pulse="b"] .ct-coin {
+  animation: ct-hop-b 450ms var(--hv-spring), ct-breathe 4s ease-in-out infinite;
+}
+.ct[data-burst="a"] .ct-burst img { animation: ct-fly-a 900ms var(--hv-ease); }
+.ct[data-burst="b"] .ct-burst img { animation: ct-fly-b 900ms var(--hv-ease); }
+
+/* L10, K6: with reduced motion nothing moves, no coin flies, and the fill jumps to its share. */
+@media (prefers-reduced-motion: reduce) {
+  .ct, .ct *, .ct-claim::after { animation: none; transition: none; }
+  .ct-burst { display: none; }
+  .ct[data-phase="running"] .ct-fill { transition: none; }
+  .ct[data-pulse="a"] .ct-ring, .ct[data-pulse="b"] .ct-ring, .ct[data-pulse="a"] .ct-num,
+  .ct[data-pulse="b"] .ct-num, .ct[data-pulse="a"] .ct-coin, .ct[data-pulse="b"] .ct-coin,
+  .ct[data-phase="ready"] .ct-coin, .ct[data-phase="left"] .ct-coin, .ct[data-phase="ready"][data-pulse="a"] .ct-coin,
+  .ct[data-phase="left"][data-pulse="a"] .ct-coin, .ct[data-phase="ready"][data-pulse="b"] .ct-coin,
+  .ct[data-phase="left"][data-pulse="b"] .ct-coin, .ct[data-burst="a"] .ct-burst img,
+  .ct[data-burst="b"] .ct-burst img { animation: none; }
+  .ct:hover, .ct .ct-claim:hover, .ct .ct-claim:active { transform: none; }
+  .ct .ct-claim:hover::after { background-position: 130% 0; }
+}
