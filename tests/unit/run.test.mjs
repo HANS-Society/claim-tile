@@ -254,3 +254,32 @@ test('R15: state() is a new copy each time', () => {
   assert.deepEqual(runner.state().owed, [A]);
   assert.notEqual(runner.state(), runner.state());
 });
+
+test('R14: a stop from inside change sends no claim', () => {
+  const hand = handClaims();
+  const runner = makeRunner({ claim: hand.claim, change: (answer) => { if (answer.claim) runner.stop(); } });
+  runner.owed([A]);
+  runner.press();
+  assert.equal(hand.asked.length, 0);
+});
+
+test('R12, R13: what change or claim does to what it is given does not touch the run', async () => {
+  const runner = makeRunner({
+    claim: (i) => { i.ref = 'factory:zzz'; return true; },
+    change: (answer) => { answer.state.owed.length = 0; answer.state.next = 99; },
+  });
+  runner.owed([A, B]);
+  runner.press();
+  await settle();
+  assert.deepEqual(runner.state().landed, ['factory:a', 'factory:b']);
+});
+
+test('R6: Try again starts a new run with failed emptied, of what is still owed', () => {
+  const left = feed(running(A, B), failed('factory:a'), landed('factory:b')).state;
+  assert.deepEqual([left.phase, left.failed, left.owed], ['left', ['factory:a'], [A]]);
+  const again = nextRun(left, PRESS);
+  assert.deepEqual(again.state, { phase: 'running', owed: [A], run: [A], next: 0, landed: ['factory:b'], failed: [] });
+  assert.deepEqual(again.claim, A);
+  const end = nextRun(again.state, landed('factory:a'));
+  assert.deepEqual([end.state.phase, end.burst, end.ended], ['quiet', true, { landed: 1, left: 0, amount: '10' }]);
+});

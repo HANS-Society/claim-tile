@@ -177,12 +177,13 @@ export function makeRunner(options) {
   /** R12, R13: one event fed, its answer kept and told, then its claim sent. */
   function feed(event) {
     const answer = nextRun(state, event);
-    state = answer.state;
+    state = copyState(answer.state);
     change(answer);
-    if (answer.claim !== null) send(answer.claim);
+    if (answer.claim !== null && !stopped) send(answer.claim);
   }
 
   function send(item) {
+    const { ref } = item;
     let pending;
     try {
       pending = Promise.resolve(claim(item));
@@ -190,7 +191,7 @@ export function makeRunner(options) {
       pending = Promise.reject(error);
     }
     pending.then((value) => value === true, () => false).then((paid) => {
-      if (!stopped) feed({ type: paid ? 'landed' : 'failed', ref: item.ref });
+      if (!stopped) feed({ type: paid ? 'landed' : 'failed', ref });
     });
   }
 
